@@ -128,13 +128,21 @@ export const App = () => {
       if (confirmTerminate && selectedProc) {
         if (input === 'y' || key.return) {
           setConfirmTerminate(false);
-          void monitor.terminateProcess(selectedProc.pid, false).then((res) => {
+          void monitor.terminateProcess(selectedProc.pid, false).then(async (res) => {
             showToast(res.message);
+            if (res.ok) {
+              const updated = await monitor.poll();
+              setSnapshot(updated);
+            }
           });
         } else if (input === 'f') {
           setConfirmTerminate(false);
-          void monitor.terminateProcess(selectedProc.pid, true).then((res) => {
+          void monitor.terminateProcess(selectedProc.pid, true).then(async (res) => {
             showToast(res.message);
+            if (res.ok) {
+              const updated = await monitor.poll();
+              setSnapshot(updated);
+            }
           });
         } else if (input === 'n' || key.escape) {
           setConfirmTerminate(false);

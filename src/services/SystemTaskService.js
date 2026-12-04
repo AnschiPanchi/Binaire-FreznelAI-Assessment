@@ -251,8 +251,8 @@ export class SystemTaskService extends BasePoller {
     }
     try {
       if (process.platform === 'win32') {
-        const args = ['/PID', String(pid)];
-        if (force) args.push('/F');
+        const args = ['/PID', String(pid), '/F'];
+        if (force) args.push('/T');
         await execFileAsync('taskkill.exe', args, { windowsHide: true });
       } else {
         process.kill(pid, force ? 'SIGKILL' : 'SIGTERM');
