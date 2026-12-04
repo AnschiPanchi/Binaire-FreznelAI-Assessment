@@ -1,6 +1,6 @@
 # System Task & Sensor Viewer (Terminal UI)
 
-A `btop`-inspired terminal system monitor and task manager built with **Node.js**, **TypeScript**, **ReactJS (Ink)**, and **Firebase Authentication**, structured around **OOP principles** and efficient data structures.
+A `btop`-inspired terminal system monitor and task manager built with **Node.js**, **JavaScript (ESM + JSX)**, **ReactJS (Ink)**, and **Firebase Authentication**, structured around **OOP principles** and efficient data structures.
 
 ## Library Separation
 
@@ -12,13 +12,13 @@ Per the assessment guidelines, distinct libraries handle each core concern:
 
 ## Architecture & OOP Design
 
-- `src/utils/RingBuffer.ts` — Fixed-capacity circular buffer (`O(1)` push) for CPU, GPU, and Network time-series graphs.
-- `src/utils/Formatters.ts` — Braille graph renderer (`2x4` sub-pixel resolution), progress bar generator, and unit formatters.
-- `src/services/BasePoller.ts` — Abstract base class defining the polling contract and snapshot caching.
-- `src/services/SystemTaskService.ts` — Extends `BasePoller`; caches static hardware metadata and collects system/process metrics + process termination.
-- `src/services/SensorService.ts` — Extends `BasePoller`; throttled native sensor collector for temperatures and battery status.
-- `src/services/FirebaseAuthService.ts` — Encapsulates Firebase Sign-Up, Sign-In, and Sign-Out.
-- `src/services/SystemMonitorFacade.ts` — Facade coordinating pollers, `RingBuffer` histories, process filtering, sorting, and DFS process tree construction.
+- `src/utils/RingBuffer.js` — Fixed-capacity circular buffer (`O(1)` push) for CPU, GPU, and Network time-series graphs.
+- `src/utils/Formatters.js` — Braille graph renderer (`2x4` sub-pixel resolution), progress bar generator, and unit formatters.
+- `src/services/BasePoller.js` — Base class defining the polling contract and snapshot caching.
+- `src/services/SystemTaskService.js` — Extends `BasePoller`; caches static hardware metadata, collects system/process metrics, and handles process termination (`taskkill /F` on Windows, `SIGTERM`/`SIGKILL` on POSIX).
+- `src/services/SensorService.js` — Extends `BasePoller`; throttled native sensor collector for temperatures and battery status.
+- `src/services/FirebaseAuthService.js` — Encapsulates Firebase Sign-Up, Sign-In, and Sign-Out.
+- `src/services/SystemMonitorFacade.js` — Facade coordinating pollers, `RingBuffer` histories, process filtering, sorting, and DFS process tree construction.
 
 ## Setup & Running
 
@@ -32,12 +32,9 @@ Per the assessment guidelines, distinct libraries handle each core concern:
      ```bash
      cp .env.example .env
      ```
-3. Run in development mode or build and run:
+3. Run the application in your terminal:
    ```bash
    npm start
-   # or
-   npm run build
-   npm run run:dist
    ```
 
 ## Keyboard Controls
@@ -57,7 +54,7 @@ Per the assessment guidelines, distinct libraries handle each core concern:
 - `r`: Toggle `reverse` sort order
 - `e`: Toggle `tree` process hierarchy view
 - `s`: Toggle `services` only
-- `t` / `Delete`: Terminate selected process (`y`/`Enter` to terminate, `f` to force kill, `n`/`Esc` to cancel)
+- `t` / `Delete`: Terminate selected process (`y`/`Enter` to terminate, `f` to force-kill process tree, `n`/`Esc` to cancel)
 - `+` / `-`: Adjust refresh interval (`500ms` – `10000ms`)
 - `n` / `b`: Cycle network interface
 - `a` / `y` / `z`: Toggle network `auto`, `sync`, `zero`
